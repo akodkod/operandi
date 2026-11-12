@@ -66,3 +66,7 @@ Operandi/StepMethodExists:
   Enabled: true
   Description: "Ensures step methods exist in Operandi services"
   ExcludedSteps: []
+
+Operandi/StepMethodOrder:
+  Enabled: true
+  Description: "Orders step method definitions to match their step declarations, allowing helper methods between them"

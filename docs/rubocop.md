@@ -77,6 +77,43 @@ Operandi/StepMethodExists:
     - assign_attributes
 ```
 
+### Operandi/StepMethodOrder
+
+Requires locally defined step methods to appear in the same order as their `step`
+declarations. Helper and condition methods may appear anywhere between them.
+Enabled by default.
+
+```ruby
+# bad
+class MyService < ApplicationService
+  step :validate
+  step :process
+
+  private
+
+  def process; end
+  def validate; end
+end
+
+# good
+class MyService < ApplicationService
+  step :validate
+  step :process
+
+  private
+
+  def validate; end
+  def helper; end
+  def process; end
+end
+```
+
+Only methods and declarations within the same class are compared. Missing or
+inherited methods are ignored. Ordering follows the declarations as written,
+even when `before:` or `after:` changes execution order. This cop does not
+autocorrect, because moving methods can change visibility or separate them from
+comments and annotations.
+
 ### Operandi/ConditionMethodExists
 
 Ensures symbol conditions (`:if`, `:unless`) have corresponding methods defined.
@@ -415,6 +452,9 @@ Operandi/OutputTypeRequired:
 Operandi/StepMethodExists:
   Enabled: true
   ExcludedSteps: []
+
+Operandi/StepMethodOrder:
+  Enabled: true
 
 Operandi/ConditionMethodExists:
   Enabled: true

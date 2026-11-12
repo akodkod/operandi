@@ -4,6 +4,7 @@
 
 ### Added
 
+- Add `Operandi/StepMethodOrder` to require step methods to follow declaration order, allowing helper methods between them
 - Reserve internal lifecycle and callback method names consistently in DSL declarations and RuboCop checks
 - Add `Operandi/ReservedMethodName` to prevent overriding framework instance methods such as `call`, while allowing the supported `run` entry point
 - Add RuboCop cop `SectionComments` to require `# Arguments`, `# Steps`, and `# Outputs` section comments. Disabled by default
